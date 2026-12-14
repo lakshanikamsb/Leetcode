@@ -11,4 +11,4 @@ class Solution:
         targetSum -= root.val
         if root.left == None and root.right == None:
             return targetSum == 0
-        return (self.hasPathSum(root.left, targetSum) or (self.hasPathSum(root.right, targetSum)))
+        return(self. hasPathSum(root.left, targetSum) or self. hasPathSum(root.right, targetSum))
