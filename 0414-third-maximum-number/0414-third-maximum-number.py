@@ -1,12 +1,18 @@
 class Solution:
-    def thirdMax(self, nums: List[int]) -> int:
-        nums.sort(reverse=True)
-        elem_count=1
-        prev_element=nums[0]
-        for index in range(len(nums)):
-            if nums[index]!=prev_element:
-                elem_count+=1
-                prev_element=nums[index]
-            if elem_count==3:
-                return nums[index]
-        return nums[0]
+    def thirdMax(self, nums: list[int]) -> int:
+        largest = float('-inf')
+        second = float('-inf')
+        third = float('-inf')
+        for i in nums:
+            if i > largest:
+                third = second
+                second = largest
+                largest = i
+            elif i > second and i != largest:
+                third = second
+                second = i
+            elif i > third and i != second and i != largest:
+                third = i
+        if third == float('-inf'):
+            return largest
+        return third
